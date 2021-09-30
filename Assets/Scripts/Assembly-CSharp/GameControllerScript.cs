@@ -2,6 +2,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using DG;
+using TMPro;
 
 // Token: 0x0200001F RID: 31
 public class GameControllerScript : MonoBehaviour
@@ -623,7 +625,7 @@ public class GameControllerScript : MonoBehaviour
 	};
 
 	// Token: 0x040000D0 RID: 208
-	public Text itemText;
+	public TextMeshProUGUI itemText;
 
 	// Token: 0x040000D1 RID: 209
 	public UnityEngine.Object[] items = new UnityEngine.Object[10];
@@ -638,7 +640,7 @@ public class GameControllerScript : MonoBehaviour
 	public GameObject alarmClock;
 
 	// Token: 0x040000D5 RID: 213
-	public Text notebookCount;
+	public TextMeshProUGUI notebookCount;
 
 	// Token: 0x040000D6 RID: 214
 	public GameObject pauseText;

@@ -8,7 +8,7 @@ public class BaldiScript : MonoBehaviour
 	// Token: 0x060000B8 RID: 184 RVA: 0x00006780 File Offset: 0x00004B80
 	private void Start()
 	{
-		this.baldiAudio = base.GetComponent<AudioSource>(); //Get The Baldi Audio Source(Used mostly for the slap sound)
+		this.baldiAudio = base.GetComponent<AudioSource>(); //Get The Baldi Audio Source (Used mostly for the slap sound)
 		this.agent = base.GetComponent<NavMeshAgent>(); //Get the Nav Mesh Agent
 		this.timeToMove = this.baseTime; //Sets timeToMove to baseTime
 		this.Wander(); //Start wandering
