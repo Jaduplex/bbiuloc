@@ -17,17 +17,13 @@ public class StartButton : MonoBehaviour
 	// Token: 0x060000F0 RID: 240 RVA: 0x0000820C File Offset: 0x0000660C
 	private void StartGame()
 	{
-		if (base.name == "StoryButton")
-		{
-			PlayerPrefs.SetString("CurrentMode", "story");
-		}
-		else if (base.name == "EndlessButton")
-		{
-			PlayerPrefs.SetString("CurrentMode", "endless");
-		}
+		GameControllerScript.mode = this.mode;
 		SceneManager.LoadScene("School");
 	}
 
 	// Token: 0x040001A6 RID: 422
 	private Button button;
+
+	[SerializeField]
+	string mode = "story";
 }

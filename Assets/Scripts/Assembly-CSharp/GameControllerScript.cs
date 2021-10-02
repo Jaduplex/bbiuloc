@@ -8,6 +8,7 @@ using TMPro;
 // Token: 0x0200001F RID: 31
 public class GameControllerScript : MonoBehaviour
 {
+
 	// Token: 0x06000080 RID: 128 RVA: 0x0000438C File Offset: 0x0000278C
 	public GameControllerScript()
 	{
@@ -21,8 +22,7 @@ public class GameControllerScript : MonoBehaviour
 	private void Start()
 	{
 		this.audioDevice = base.GetComponent<AudioSource>(); //Get the Audio Source
-		this.mode = PlayerPrefs.GetString("CurrentMode"); //Get the current mode
-		if (this.mode == "endless") //If it is endless mode
+		if (mode == "endless") //If it is endless mode
 		{
 			this.baldiScrpt.endless = true; //Set Baldi use his slightly changed endless anger system
 		}
@@ -52,6 +52,7 @@ public class GameControllerScript : MonoBehaviour
 			if (Input.GetKeyDown(KeyCode.Y) & this.gamePaused)
 			{
 				SceneManager.LoadScene("MainMenu");
+				Time.timeScale = 1;
 			}
 			else if (Input.GetKeyDown(KeyCode.N) & this.gamePaused)
 			{
@@ -108,7 +109,7 @@ public class GameControllerScript : MonoBehaviour
 			this.audioDevice.PlayOneShot(this.aud_buzz); //Play the jumpscare sound
 			if (this.gameOverDelay <= 0f)
 			{
-				if (this.mode == "endless") //If it is in endless
+				if (mode == "endless") //If it is in endless
 				{
 					if (this.notebooks > PlayerPrefs.GetInt("HighBooks")) //If the player achieved a new score
 					{
@@ -140,7 +141,7 @@ public class GameControllerScript : MonoBehaviour
 	// Token: 0x06000083 RID: 131 RVA: 0x00004828 File Offset: 0x00002C28
 	private void UpdateNotebookCount()
 	{
-		if (this.mode == "story")
+		if (mode == "story")
 		{
 			this.notebookCount.text = this.notebooks.ToString() + "/7 Notebooks";
 		}
@@ -148,7 +149,7 @@ public class GameControllerScript : MonoBehaviour
 		{
 			this.notebookCount.text = this.notebooks.ToString() + " Notebooks";
 		}
-		if (this.notebooks == 7 & this.mode == "story")
+		if (this.notebooks == 7 & mode == "story")
 		{
 			this.ActivateFinaleMode();
 		}
@@ -275,7 +276,7 @@ public class GameControllerScript : MonoBehaviour
 			this.quarter.SetActive(true);
 			this.tutorBaldi.PlayOneShot(this.aud_Prize);
 		}
-		else if (this.notebooks == 7 & this.mode == "story") // Plays the all 7 notebook sound
+		else if (this.notebooks == 7 & mode == "story") // Plays the all 7 notebook sound
 		{
 			this.audioDevice.PlayOneShot(this.aud_AllNotebooks, 0.8f);
 		}
@@ -571,7 +572,7 @@ public class GameControllerScript : MonoBehaviour
 	public AudioSource tutorBaldi;
 
 	// Token: 0x040000C2 RID: 194
-	public string mode;
+	public static string mode;
 
 	// Token: 0x040000C3 RID: 195
 	public int notebooks;

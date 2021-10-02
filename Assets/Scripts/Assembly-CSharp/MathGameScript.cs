@@ -59,7 +59,7 @@ public class MathGameScript : MonoBehaviour
 		if (this.problem <= 3) //If it isn't the third problem
 		{
 			this.QueueAudio(this.bal_problems[this.problem - 1]);
-			if ((this.gc.mode == "story" & (this.problem <= 2 || this.gc.notebooks <= 1)) || (this.gc.mode == "endless" & (this.problem <= 2 || this.gc.notebooks != 2)))
+			if ((GameControllerScript.mode == "story" & (this.problem <= 2 || this.gc.notebooks <= 1)) || (GameControllerScript.mode == "endless" & (this.problem <= 2 || this.gc.notebooks != 2)))
 			{
 				this.num1 = (float)Mathf.RoundToInt(UnityEngine.Random.Range(0f, 9f)); //Pick a random number between 0 and 9
 				this.num2 = (float)Mathf.RoundToInt(UnityEngine.Random.Range(0f, 9f)); //Pick a random number between 0 and 9
@@ -225,12 +225,12 @@ public class MathGameScript : MonoBehaviour
 			{
 				this.questionText.text = "WOW! YOU EXIST!";
 			}
-			else if (this.gc.mode == "endless" & this.problemsWrong <= 0)
+			else if (GameControllerScript.mode == "endless" & this.problemsWrong <= 0)
 			{
 				int num = Mathf.RoundToInt(UnityEngine.Random.Range(0f, 1f));
 				this.questionText.text = this.endlessHintText[num]; //Say a random quote
 			}
-			else if (this.gc.mode == "story" & this.problemsWrong >= 3)
+			else if (GameControllerScript.mode == "story" & this.problemsWrong >= 3)
 			{
 				this.questionText.text = "I HEAR MATH THAT BAD";
 				this.questionText2.text = string.Empty;
@@ -269,7 +269,7 @@ public class MathGameScript : MonoBehaviour
 				this.baldiFeed.SetTrigger("angry"); //Make Baldi angry
 				this.gc.ActivateSpoopMode(); //Activate Baldi and the gang and lower the entrances
 			}
-			if (this.gc.mode == "story")
+			if (GameControllerScript.mode == "story")
 			{
 				if (this.problem == 3)
 				{
@@ -323,7 +323,7 @@ public class MathGameScript : MonoBehaviour
 	// Token: 0x060000A4 RID: 164 RVA: 0x000061FC File Offset: 0x000045FC
 	private void ExitGame()
 	{
-		if (this.problemsWrong <= 0 & this.gc.mode == "endless")
+		if (this.problemsWrong <= 0 & GameControllerScript.mode == "endless")
 		{
 			this.baldiScript.GetAngry(-1f);
 		}

@@ -13,7 +13,7 @@ public class NotebookScript : MonoBehaviour
 	// Token: 0x060000A7 RID: 167 RVA: 0x00006264 File Offset: 0x00004664
 	private void Update()
 	{
-		if (this.gc.mode == "endless")
+		if (GameControllerScript.mode == "endless")
 		{
 			if (this.respawnTime > 0f) //Respawn timer
 			{
