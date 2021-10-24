@@ -1,0 +1,32 @@
+{
+    "tiles": [
+        {
+            "tileType": 1,
+            "tilePosition": {
+                "x": -5.0,
+                "y": 0.0,
+                "z": -5.0
+            },
+            "tileRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            }
+        },
+        {
+            "tileType": 1,
+            "tilePosition": {
+                "x": -5.0,
+                "y": 0.0,
+                "z": 5.0
+            },
+            "tileRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            }
+        }
+    ],
+}

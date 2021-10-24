@@ -4,9 +4,15 @@ using UnityEngine;
 // Token: 0x02000022 RID: 34
 public class NotebookScript : MonoBehaviour
 {
-	// Token: 0x060000A6 RID: 166 RVA: 0x00006259 File Offset: 0x00004659
-	private void Start()
+    // Token: 0x060000A6 RID: 166 RVA: 0x00006259 File Offset: 0x00004659
+
+    private void Awake()
+    {
+	}
+    private void Start()
 	{
+		gc = GameControllerScript.instance;
+		player = GameControllerScript.instance.playerTransform;
 		this.up = true;
 	}
 

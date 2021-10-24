@@ -12,8 +12,14 @@ public class PlayerScript : MonoBehaviour
         //Yeah your on your own for this one
 		this.rb = base.GetComponent<Rigidbody>();
 		this.stamina = this.maxStamina;
-		this.playerRotation = base.transform.rotation;
 		this.mouseSensitivity = PlayerPrefs.GetFloat("MouseSensitivity");
+		gc = GameObject.FindObjectOfType<GameControllerScript>();
+
+        //really got damn bad
+        if (gc.customLevel)
+        {
+			staminaBar = GameObject.Find("Hud/Slider").GetComponent<Slider>();
+		}
 	}
 
 	// Token: 0x060000E2 RID: 226 RVA: 0x00007B04 File Offset: 0x00005F04

@@ -17,8 +17,15 @@ public class StartButton : MonoBehaviour
 	// Token: 0x060000F0 RID: 240 RVA: 0x0000820C File Offset: 0x0000660C
 	private void StartGame()
 	{
-		GameControllerScript.mode = this.mode;
-		SceneManager.LoadScene("School");
+        if (!mapMakerButton)
+        {
+			GameControllerScript.mode = this.mode;
+			SceneManager.LoadScene("School");
+		}
+        else
+        {
+			SceneManager.LoadScene("LevelBuilder");
+        }
 	}
 
 	// Token: 0x040001A6 RID: 422
@@ -26,4 +33,7 @@ public class StartButton : MonoBehaviour
 
 	[SerializeField]
 	string mode = "story";
+
+	[SerializeField]
+	bool mapMakerButton = false;
 }

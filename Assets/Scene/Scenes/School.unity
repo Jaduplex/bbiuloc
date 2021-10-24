@@ -8955,7 +8955,7 @@ GameObject:
   m_IsActive: 1
 --- !u!1 &488
 GameObject:
-  m_ObjectHideFlags: 1
+  m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -21545,13 +21545,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7041}
-  - component: {fileID: 21171}
   - component: {fileID: 17409}
   - component: {fileID: 25267}
   - component: {fileID: 12592}
-  - component: {fileID: 26039}
+  - component: {fileID: 21171}
+  - component: {fileID: 25349}
   m_Layer: 0
-  m_Name: Player
+  m_Name: RealPlayer
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -86964,7 +86964,7 @@ GameObject:
   m_IsActive: 1
 --- !u!1 &4718
 GameObject:
-  m_ObjectHideFlags: 1
+  m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -126260,7 +126260,8 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5, y: 4, z: -5}
   m_LocalScale: {x: 1, y: 4, z: 1}
-  m_Children: []
+  m_Children:
+  - {fileID: 10030}
   m_Father: {fileID: 0}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -170664,12 +170665,12 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4225}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5, y: 5, z: -5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.25, z: 0}
+  m_LocalScale: {x: 1, y: 0.25, z: 1}
   m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 11
+  m_Father: {fileID: 7041}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &10031
 Transform:
@@ -172168,7 +172169,7 @@ Transform:
   m_Children:
   - {fileID: 8541}
   m_Father: {fileID: 0}
-  m_RootOrder: 12
+  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &10128
 Transform:
@@ -173520,7 +173521,7 @@ Transform:
   m_Children:
   - {fileID: 9079}
   m_Father: {fileID: 0}
-  m_RootOrder: 13
+  m_RootOrder: 12
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &10215
 Transform:
@@ -175935,7 +175936,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 14
+  m_RootOrder: 13
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &10378
 Transform:
@@ -177713,7 +177714,7 @@ Transform:
   - {fileID: 8651}
   - {fileID: 7384}
   m_Father: {fileID: 0}
-  m_RootOrder: 15
+  m_RootOrder: 14
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &10500
 Transform:
@@ -179226,7 +179227,7 @@ Transform:
   - {fileID: 9396}
   - {fileID: 7032}
   m_Father: {fileID: 0}
-  m_RootOrder: 16
+  m_RootOrder: 15
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &10599
 Transform:
@@ -179729,7 +179730,7 @@ Transform:
   m_Children:
   - {fileID: 7762}
   m_Father: {fileID: 0}
-  m_RootOrder: 17
+  m_RootOrder: 16
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &10630
 Transform:
@@ -192789,7 +192790,7 @@ Transform:
   - {fileID: 11102}
   - {fileID: 11160}
   m_Father: {fileID: 0}
-  m_RootOrder: 18
+  m_RootOrder: 17
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &11507
 Transform:
@@ -231620,7 +231621,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1171}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -421356,22 +421357,45 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 0
---- !u!54 &21171
-Rigidbody:
+--- !u!114 &21171
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1171}
-  serializedVersion: 2
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 1
-  m_Constraints: 116
-  m_CollisionDetection: 0
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10537c02a5e69999461fa80d33d83e7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gc: {fileID: 26030}
+  baldi: {fileID: 26151}
+  door: {fileID: 25957}
+  playtime: {fileID: 26013}
+  gameOver: 0
+  jumpRope: 0
+  sweeping: 0
+  hugging: 0
+  sweepingFailsave: 0
+  frozenPosition: {x: 0, y: 0, z: 0}
+  mouseSensitivity: 0
+  walkSpeed: 10
+  runSpeed: 16
+  slowSpeed: 0
+  maxStamina: 200
+  staminaRate: 10
+  guilt: 0
+  initGuilt: 0
+  stamina: 0
+  rb: {fileID: 25349}
+  gottaSweep: {fileID: 25335}
+  firstPrize: {fileID: 25333}
+  firstPrizeTransform: {fileID: 10629}
+  staminaBar: {fileID: 26060}
+  db: 0
+  guiltType: 
+  jumpRopeScreen: {fileID: 958}
 --- !u!54 &21172
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -481660,7 +481684,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.09206269, g: 0.45476496, b: 0.5729623, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!124 &25248
 Behaviour:
@@ -483185,6 +483209,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3accde90bf474b9409685756b97dbc65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!54 &25349
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1171}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 116
+  m_CollisionDetection: 0
 --- !u!212 &25583
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -490583,7 +490623,7 @@ RectTransform:
   - {fileID: 25915}
   - {fileID: 25942}
   m_Father: {fileID: 0}
-  m_RootOrder: 19
+  m_RootOrder: 18
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -492099,7 +492139,7 @@ RectTransform:
   - {fileID: 25839}
   - {fileID: 25844}
   m_Father: {fileID: 0}
-  m_RootOrder: 20
+  m_RootOrder: 19
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -492625,7 +492665,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 1171}
-  ps: {fileID: 26039}
+  ps: {fileID: 21171}
   baldi: {fileID: 8997}
   initVelocity: 5
   velocity: 0
@@ -494151,7 +494191,7 @@ MonoBehaviour:
   audVal: 0
   animator: {fileID: 25238}
   player: {fileID: 7041}
-  ps: {fileID: 26039}
+  ps: {fileID: 21171}
   wanderTarget: {fileID: 6627}
   wanderer: {fileID: 26007}
   coolDown: 0
@@ -494239,7 +494279,7 @@ MonoBehaviour:
   jumpCount: {fileID: 26244}
   rope: {fileID: 25246}
   cs: {fileID: 25944}
-  ps: {fileID: 26039}
+  ps: {fileID: 21171}
   playtime: {fileID: 26013}
   jumps: 0
   jumpDelay: 0
@@ -494504,7 +494544,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22cbf8083529229b4e38493f5d786851, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ps: {fileID: 26039}
+  ps: {fileID: 0}
 --- !u!114 &26030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -494517,8 +494557,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9e88e063ebf41844681c95944d174be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  spoopCustomInActiveObject: []
+  spoopCustomActiveObject: []
+  customLevel: 0
   cursorController: {fileID: 26031}
-  player: {fileID: 26039}
+  player: {fileID: 21171}
   playerTransform: {fileID: 7041}
   cameraTransform: {fileID: 10030}
   entrance_0: {fileID: 25982}
@@ -494540,7 +494583,6 @@ MonoBehaviour:
   firstPrizeScript: {fileID: 26241}
   quarter: {fileID: 5017}
   tutorBaldi: {fileID: 25208}
-  mode: story
   notebooks: 0
   notebookPickups: []
   failedNotebooks: 0
@@ -494747,45 +494789,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9464bb02fc0f7bb24fbae7108992300a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &26039
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1171}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 10537c02a5e69999461fa80d33d83e7c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  gc: {fileID: 26030}
-  baldi: {fileID: 26151}
-  door: {fileID: 25957}
-  playtime: {fileID: 26013}
-  gameOver: 0
-  jumpRope: 0
-  sweeping: 0
-  hugging: 0
-  sweepingFailsave: 0
-  frozenPosition: {x: 0, y: 0, z: 0}
-  mouseSensitivity: 1
-  walkSpeed: 10
-  runSpeed: 16
-  slowSpeed: 4
-  maxStamina: 100
-  staminaRate: 10
-  guilt: 0
-  initGuilt: 3
-  stamina: 0
-  rb: {fileID: 21171}
-  gottaSweep: {fileID: 25335}
-  firstPrize: {fileID: 25333}
-  firstPrizeTransform: {fileID: 10629}
-  staminaBar: {fileID: 26060}
-  db: 0
-  guiltType: 
-  jumpRopeScreen: {fileID: 958}
 --- !u!114 &26040
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -495137,7 +495140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22cbf8083529229b4e38493f5d786851, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ps: {fileID: 26039}
+  ps: {fileID: 0}
 --- !u!114 &26057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -497089,7 +497092,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22cbf8083529229b4e38493f5d786851, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ps: {fileID: 26039}
+  ps: {fileID: 0}
 --- !u!114 &26150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -498828,7 +498831,7 @@ MonoBehaviour:
   player: {fileID: 7041}
   bully: {fileID: 11506}
   bullySeen: 0
-  playerScript: {fileID: 26039}
+  playerScript: {fileID: 21171}
   bullyScript: {fileID: 26302}
   baldiScript: {fileID: 26151}
   wanderTarget: {fileID: 6627}
@@ -499921,7 +499924,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22cbf8083529229b4e38493f5d786851, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ps: {fileID: 26039}
+  ps: {fileID: 0}
 --- !u!114 &26286
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -500740,7 +500743,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22cbf8083529229b4e38493f5d786851, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ps: {fileID: 26039}
+  ps: {fileID: 0}
 --- !u!114 &26319
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scene/Scenes/LevelBuilder.unity
+    guid: 8e382a89a4536d04fb18254563378f74
+  - enabled: 1
     path: Assets/Scene/Scenes/Warning.unity
     guid: 1a40d80c9125399b4356c32680862fa0
   - enabled: 1
@@ -23,4 +26,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scene/Scenes/Secret.unity
     guid: a7d6742457dec2a14253e444373c9e34
+  - enabled: 1
+    path: Assets/Scene/Scenes/CustomLevel.unity
+    guid: 3a9036c5f1246514091d6bf3fc60a6cb
   m_configObjects: {}

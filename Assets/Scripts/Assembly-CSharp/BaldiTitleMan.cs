@@ -33,7 +33,9 @@ public class BaldiTitleMan : MonoBehaviour
     {
         if(inOnStart)
         {
-            parent.DOAnchorPos(new Vector3(tweenToX, tweenToY, 0), tweenDuration).SetEase(Ease.InOutQuad);
+            parent
+                .DOAnchorPos(new Vector3(tweenToX, tweenToY, 0), tweenDuration).SetEase(Ease.OutBounce)
+                .SetEase(Ease.OutBounce);
             hasDoneStartMove = true;
         }
     }
@@ -43,7 +45,9 @@ public class BaldiTitleMan : MonoBehaviour
         if (inOnAwake)
         {
             if(inOnStart && hasDoneStartMove || !inOnStart)
-                parent.DOAnchorPos(new Vector3(tweenToX, tweenToY, 0), tweenDuration).SetEase(Ease.InOutQuad);
+                parent
+                .DOAnchorPos(new Vector3(tweenToX, tweenToY, 0), tweenDuration).SetEase(Ease.OutBounce)
+                .SetEase(Ease.OutBounce);
         }
     }
 
@@ -51,11 +55,15 @@ public class BaldiTitleMan : MonoBehaviour
     {
         if(isTweeningIn)
         {
-            parent.DOAnchorPos(new Vector3(tweenToX, tweenToY, 0), tweenDuration).SetEase(Ease.InOutQuad);
+            parent
+                .DOAnchorPos(new Vector3(tweenToX, tweenToY, 0), tweenDuration).SetEase(Ease.OutBounce)
+                .SetEase(Ease.OutBounce);
         }
         else
         {
-            parent.DOAnchorPos(new Vector3(tweenFromX, tweenFromY, 0), tweenDuration).SetEase(Ease.InOutQuad);
+            parent
+                .DOAnchorPos(new Vector3(tweenFromX, tweenFromY, 0), tweenDuration).SetEase(Ease.OutBounce)
+                .SetEase(Ease.OutBounce);
         }
     }
 }

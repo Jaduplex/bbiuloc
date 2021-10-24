@@ -7,7 +7,7 @@ public class Billboard : MonoBehaviour
 	// Token: 0x0600005A RID: 90 RVA: 0x00003835 File Offset: 0x00001C35
 	private void Start()
 	{
-		this.m_Camera = GameObject.Find("Main Camera").GetComponent<Camera>();
+		this.m_Camera = Camera.main;
 	}
 
 	// Token: 0x0600005B RID: 91 RVA: 0x0000384C File Offset: 0x00001C4C

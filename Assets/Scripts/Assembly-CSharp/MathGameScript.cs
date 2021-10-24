@@ -269,7 +269,7 @@ public class MathGameScript : MonoBehaviour
 				this.baldiFeed.SetTrigger("angry"); //Make Baldi angry
 				this.gc.ActivateSpoopMode(); //Activate Baldi and the gang and lower the entrances
 			}
-			if (GameControllerScript.mode == "story")
+			if (GameControllerScript.mode == "story" & baldiScript)
 			{
 				if (this.problem == 3)
 				{
@@ -277,12 +277,18 @@ public class MathGameScript : MonoBehaviour
 				}
 				else
 				{
-					this.baldiScript.GetTempAngry(0.25f);
+                    if (baldiScript)
+                    {
+						this.baldiScript.GetTempAngry(0.25f);
+					}
 				}
 			}
 			else
 			{
-				this.baldiScript.GetAngry(1f);
+                if (baldiScript)
+                {
+					this.baldiScript.GetAngry(1f);
+				}
 			}
 			this.ClearAudioQueue(); //Clear Baldi's Audio Que
 			this.baldiAudio.Stop(); //Stops what Baldi is currently saying

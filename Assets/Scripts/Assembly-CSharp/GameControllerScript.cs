@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -8,6 +9,11 @@ using TMPro;
 // Token: 0x0200001F RID: 31
 public class GameControllerScript : MonoBehaviour
 {
+	public static GameControllerScript instance;
+
+	public List<GameObject> spoopCustomInActiveObject;
+	public List<GameObject> spoopCustomActiveObject;
+	public bool customLevel = false;
 
 	// Token: 0x06000080 RID: 128 RVA: 0x0000438C File Offset: 0x0000278C
 	public GameControllerScript()
@@ -18,8 +24,17 @@ public class GameControllerScript : MonoBehaviour
 		this.itemSelectOffset = array;
 	}
 
-	// Token: 0x06000081 RID: 129 RVA: 0x00004448 File Offset: 0x00002848
-	private void Start()
+    private void Awake()
+    {
+		instance = this;
+		if (mode == null)
+		{
+			mode = "story";
+		}
+	}
+
+    // Token: 0x06000081 RID: 129 RVA: 0x00004448 File Offset: 0x00002848
+    private void Start()
 	{
 		this.audioDevice = base.GetComponent<AudioSource>(); //Get the Audio Source
 		if (mode == "endless") //If it is endless mode
@@ -143,13 +158,15 @@ public class GameControllerScript : MonoBehaviour
 	{
 		if (mode == "story")
 		{
-			this.notebookCount.text = this.notebooks.ToString() + "/7 Notebooks";
+			this.notebookCount.text = customLevel ? this.notebooks.ToString() + "/" + LevelBuilderManager.instance.notebooks.ToString() + " Notebooks" : this.notebooks.ToString() + "/7 Notebooks";
 		}
 		else
 		{
 			this.notebookCount.text = this.notebooks.ToString() + " Notebooks";
 		}
-		if (this.notebooks == 7 & mode == "story")
+
+		int notebooksNeeded = customLevel ? LevelBuilderManager.instance.notebooks : 7;
+		if (this.notebooks == notebooksNeeded & mode == "story")
 		{
 			this.ActivateFinaleMode();
 		}
@@ -206,18 +223,32 @@ public class GameControllerScript : MonoBehaviour
 	public void ActivateSpoopMode()
 	{
 		this.spoopMode = true; //Tells the game its time for spooky
-		this.entrance_0.Lower(); //Lowers all the exits
-		this.entrance_1.Lower();
-		this.entrance_2.Lower();
-		this.entrance_3.Lower();
-		this.baldiTutor.SetActive(false); //Turns off Baldi(The one that you see at the start of the game)
-		this.baldi.SetActive(true); //Turns on Baldi
-        this.principal.SetActive(true); //Turns on Principal
-        this.crafters.SetActive(true); //Turns on Crafters
-        this.playtime.SetActive(true); //Turns on Playtime
-        this.gottaSweep.SetActive(true); //Turns on Gotta Sweep
-        this.bully.SetActive(true); //Turns on Bully
-        this.firstPrize.SetActive(true); //Turns on First-Prize
+        if (customLevel)
+        {
+            for (int i = 0; i < spoopCustomInActiveObject.ToArray().Length; i++)
+            {
+				spoopCustomInActiveObject[i].SetActive(false);
+            }
+            for (int i = 0; i < spoopCustomActiveObject.ToArray().Length; i++)
+            {
+				spoopCustomActiveObject[i].SetActive(true);
+            }
+        }
+        else
+        {
+			this.entrance_0.Lower(); //Lowers all the exits
+			this.entrance_1.Lower();
+			this.entrance_2.Lower();
+			this.entrance_3.Lower();
+			this.baldiTutor.SetActive(false); //Turns off Baldi(The one that you see at the start of the game)
+			this.baldi.SetActive(true); //Turns on Baldi
+			this.principal.SetActive(true); //Turns on Principal
+			this.crafters.SetActive(true); //Turns on Crafters
+			this.playtime.SetActive(true); //Turns on Playtime
+			this.gottaSweep.SetActive(true); //Turns on Gotta Sweep
+			this.bully.SetActive(true); //Turns on Bully
+			this.firstPrize.SetActive(true); //Turns on First-Prize
+		}
         this.audioDevice.PlayOneShot(this.aud_Hang); //Plays the hang sound
 		this.learnMusic.Stop(); //Stop all the music
 		this.schoolMusic.Stop();
@@ -227,10 +258,13 @@ public class GameControllerScript : MonoBehaviour
 	private void ActivateFinaleMode()
 	{
 		this.finaleMode = true;
-		this.entrance_0.Raise(); //Raise all the enterances(make them appear)
-		this.entrance_1.Raise();
-		this.entrance_2.Raise();
-		this.entrance_3.Raise();
+        if (!customLevel)
+        {
+			this.entrance_0.Raise(); //Raise all the enterances(make them appear)
+			this.entrance_1.Raise();
+			this.entrance_2.Raise();
+			this.entrance_3.Raise();
+		}
 	}
 
 	// Token: 0x0600008B RID: 139 RVA: 0x00004A98 File Offset: 0x00002E98
@@ -246,9 +280,9 @@ public class GameControllerScript : MonoBehaviour
 	// Token: 0x0600008C RID: 140 RVA: 0x00004AB7 File Offset: 0x00002EB7
 	public void ActivateLearningGame()
 	{
-		this.learningActive = true; 
+		this.learningActive = true;
+		tutorBaldi.Stop();
 		this.UnlockMouse(); //Unlock the mouse
-		this.tutorBaldi.Stop(); //Make tutor Baldi stop talking
 		if (!this.spoopMode) //If the player hasn't gotten a question wrong
 		{
 			this.schoolMusic.Stop(); //Start playing the learn music
@@ -271,12 +305,12 @@ public class GameControllerScript : MonoBehaviour
 			this.schoolMusic.Play();
 			this.learnMusic.Stop();
 		}
-		if (this.notebooks == 1 & !this.spoopMode) // If this is the players first notebook and they didn't get any questions wrong, reward them with a quarter
+		if (this.notebooks == 1 & !this.spoopMode & !customLevel) // If this is the players first notebook and they didn't get any questions wrong, reward them with a quarter
 		{
 			this.quarter.SetActive(true);
 			this.tutorBaldi.PlayOneShot(this.aud_Prize);
 		}
-		else if (this.notebooks == 7 & mode == "story") // Plays the all 7 notebook sound
+		else if (this.notebooks == 7 & mode == "story" & !customLevel) // Plays the all 7 notebook sound
 		{
 			this.audioDevice.PlayOneShot(this.aud_AllNotebooks, 0.8f);
 		}
