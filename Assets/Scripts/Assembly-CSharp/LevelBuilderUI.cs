@@ -41,7 +41,7 @@ public class LevelBuilderUI : MonoBehaviour
         }
         else
         {
-            levelErrorText.text = "No Level With This Name Found!";
+            levelErrorText.text = "No level with the name '" + levelLoadInputField.text + "' found!";
         }
     }
 
@@ -55,7 +55,7 @@ public class LevelBuilderUI : MonoBehaviour
         }
         else
         {
-            levelErrorText.text = "No Level With This Name Found!";
+            levelErrorText.text = "No level with the name '" + levelLoadInputField.text + "' found!";
         }
     }
 
@@ -70,7 +70,7 @@ public class LevelBuilderUI : MonoBehaviour
         }
         else if(File.Exists(Path.Combine(Application.streamingAssetsPath, levelLoadInputField.text + ".ulf")))
         {
-            levelErrorText.text = "This Level Already Exists!";
+            levelErrorText.text = "This level already exists!";
         }
     }
 
