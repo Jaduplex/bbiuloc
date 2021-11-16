@@ -18,6 +18,7 @@ public class ScoreScript : MonoBehaviour
 	// Token: 0x0600004D RID: 77 RVA: 0x000036FB File Offset: 0x00001AFB
 	private void Update()
 	{
+
 	}
 
 	// Token: 0x04000069 RID: 105

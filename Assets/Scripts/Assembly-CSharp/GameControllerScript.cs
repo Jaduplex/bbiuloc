@@ -477,11 +477,16 @@ public class GameControllerScript : MonoBehaviour
 					this.ResetItem();
 				}
 			}
+			else if (this.item[this.itemSelected] == 10) //WHISTLE!!!
+			{
+				//nvm fuck this shit i am tired and forgot how to unity
+				this.ResetItem();
+			}
 		}
 	}
 
 	// Token: 0x06000093 RID: 147 RVA: 0x000052F4 File Offset: 0x000036F4
-	private void ResetItem()
+	public void ResetItem()
 	{
 		this.item[this.itemSelected] = 0; //Resets the current item slot
 		this.itemSlot[this.itemSelected].texture = this.itemTextures[0]; //Resets the current item slot texture
@@ -644,6 +649,8 @@ public class GameControllerScript : MonoBehaviour
 	// Token: 0x040000CE RID: 206
 	public RawImage[] itemSlot = new RawImage[3];
 
+	public ItemManager im;
+
 	// Token: 0x040000CF RID: 207
 	private string[] itemNames = new string[]
 	{
@@ -713,6 +720,11 @@ public class GameControllerScript : MonoBehaviour
 	// Token: 0x040000E1 RID: 225
 	private AudioSource audioDevice;
 
+	public void playThroughAudioDevice(AudioClip sound)
+	{
+		audioDevice.PlayOneShot(sound);
+	}
+
 	// Token: 0x040000E2 RID: 226
 	public AudioClip aud_Soda;
 
@@ -733,6 +745,8 @@ public class GameControllerScript : MonoBehaviour
 
 	// Token: 0x040000E8 RID: 232
 	public AudioClip aud_MachineRev;
+
+	public PrincipalScript princyBoy;
 
 	// Token: 0x040000E9 RID: 233
 	public AudioClip aud_MachineLoop;
